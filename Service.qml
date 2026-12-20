@@ -1565,6 +1565,7 @@ Item {
   // chain under $HOME and atomic replacement from inside the target directory.
   readonly property string safePathsLib: pluginDir + "/extras/safe-paths.sh"
   property bool menuEntryInstalled: false
+  property bool menuEntryMigrated: false
 
   function refreshMenuEntry() {
     if (!menuEntryStatusProc.running) menuEntryStatusProc.running = true
@@ -1583,7 +1584,16 @@ Item {
     id: menuEntryStatusProc
     command: Bounded.run([root.menuInstallPath, "--status"], { deadline: 15, cap: 65536 })
     stdout: StdioCollector { id: menuEntryStatusOut; waitForEnd: true }
-    onExited: root.menuEntryInstalled = String(menuEntryStatusOut.text || "").trim() === "installed"
+    onExited: {
+      var status = String(menuEntryStatusOut.text || "").trim()
+      root.menuEntryInstalled = status === "installed" || status === "outdated"
+      // A menu entry added before Omarchy 4.6 sits under the old Style id,
+      // which 4.6 renamed to Appearance. The user opted in, so move it over.
+      if (status === "outdated" && !root.menuEntryMigrated) {
+        root.menuEntryMigrated = true
+        root.setMenuEntry(true)
+      }
+    }
   }
 
   Process {

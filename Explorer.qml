@@ -2852,12 +2852,12 @@ Item {
                   onPicked: function(id) { root.setBarIcon(id === "show") }
                 }
 
-                // An entry in the app launcher and under Style in the Omarchy
+                // An entry in the app launcher and under Appearance in the Omarchy
                 // menu. A plugin cannot add those on install, so it is a choice.
                 SettingRow {
                   explorer: root
                   label: root.tr("Omarchy menu")
-                  help: root.tr("An entry in the app launcher and under Style in the Omarchy menu.")
+                  help: root.tr("An entry in the app launcher and under Appearance in the Omarchy menu.")
                   options: root.menuEntryOptions
                   current: root.menuEntryInstalled ? "on" : "off"
                   onPicked: function(id) { root.setMenuEntry(id === "on") }
